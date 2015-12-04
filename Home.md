@@ -14,7 +14,7 @@ Rebuilding the `buildout.python` proved to be problematic as successfully gettin
 
 # OpenSSL
 
-OpenSSL comes with Mac OS X 10.11, but the *development headers are no longer provided*.  Breaking down and installing Brew seems to have been the quickest and least painful way to move forward:
+OpenSSL comes with Mac OS X 10.11, but the *development libraries and headers are no longer provided*.  Breaking down and installing Brew seems to have been the quickest and least painful way to move forward:
 
     ruby -e `curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install`
     rehash
