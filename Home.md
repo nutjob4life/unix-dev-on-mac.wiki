@@ -54,3 +54,31 @@ We cannot just symlink that into `/usr/include/sasl`, though.  In fact, there is
 
     % sudo install -d -o root -g root /usr/include
     Password:
+    install: root: Invalid argument
+
+WTF?  
+
+Apparently "El Capitan" includes [System Integrity Protection](https://support.apple.com/en-us/HT204899), and paths in `/usr` can't be modified—even by `root`.
+
+Wow.
+
+Well, we still have `/usr/local`:
+
+    cd /usr/include
+    ln -s `xcrun --show-sdk-path`/usr/include/ldap.h
+    ln -s `xcrun --show-sdk-path`/usr/include/ldap_cdfs.h
+    ln -s `xcrun --show-sdk-path`/usr/include/ldap_features.h
+    ln -s `xcrun --show-sdk-path`/usr/include/ldap_schema.h
+    ln -s `xcrun --show-sdk-path`/usr/include/ldap_utf8.h
+    mkdir sasl
+    cd sasl
+    ln -s `xcrun --show-sdk-path`/usr/include/sasl/gai.h
+    ln -s `xcrun --show-sdk-path`/usr/include/sasl/hmac-md5.h
+    ln -s `xcrun --show-sdk-path`/usr/include/sasl/md5.h
+    ln -s `xcrun --show-sdk-path`/usr/include/sasl/md5global.h
+    ln -s `xcrun --show-sdk-path`/usr/include/sasl/prop.h
+    ln -s `xcrun --show-sdk-path`/usr/include/sasl/sasl.h
+    ln -s `xcrun --show-sdk-path`/usr/include/sasl/saslplug.h
+    ln -s `xcrun --show-sdk-path`/usr/include/sasl/saslutil.h
+
+*Now* we can finally build Python LDAP (but it must be version 2.4.22+ as earlier versions don't look in `/usr/local`).
