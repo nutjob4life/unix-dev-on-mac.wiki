@@ -82,3 +82,11 @@ Well, we still have `/usr/local`:
     ln -s `xcrun --show-sdk-path`/usr/include/sasl/saslutil.h
 
 *Now* we can finally build Python LDAP (but it must be version 2.4.22+ as earlier versions don't look in `/usr/local`).
+
+## Pillow
+
+More annoyances:
+
+    brew install jpeg
+    cd /usr/local/include
+    ln -s `xcrun --show-sdk-path`/usr/include/zlib.h
