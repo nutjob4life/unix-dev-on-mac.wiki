@@ -64,7 +64,7 @@ Wow.
 
 Well, we still have `/usr/local`:
 
-    cd /usr/include
+    cd /usr/local/include
     ln -s `xcrun --show-sdk-path`/usr/include/ldap.h
     ln -s `xcrun --show-sdk-path`/usr/include/ldap_cdfs.h
     ln -s `xcrun --show-sdk-path`/usr/include/ldap_features.h
