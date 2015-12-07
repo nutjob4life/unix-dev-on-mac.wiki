@@ -85,8 +85,10 @@ Well, we still have `/usr/local`:
 
 ## Pillow
 
-More annoyances:
+If you're doing anything image-related within Python, you're no doubt using Pillow.  And although you might be tempted to think JPEG and zlib are available, think again, bat man:
 
     brew install jpeg
     cd /usr/local/include
     ln -s `xcrun --show-sdk-path`/usr/include/zlib.h
+
+You should now be able to `pip install` or `easy_install` or refer to "Pillow" in a buildout.
